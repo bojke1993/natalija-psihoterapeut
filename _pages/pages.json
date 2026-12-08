@@ -10,7 +10,8 @@
     "slug": "psihoterapija.html",
     "title": "Psihoterapija — psihodinamski pristup, uživo i online | dr Natalija Bojović",
     "desc": "Individualna psihoterapija za odrasle u OLI integrativnom psihodinamskom pristupu: zašto se teškoće ponavljaju, kako dolazi do promene i odgovori na česta pitanja. Uživo i online.",
-    "og": "assets/images/2-1160x793.jpg"
+    "og": "assets/images/2-1160x793.jpg",
+    "bodyclass": " class=\"page-calm\""
   },
   {
     "slug": "psihoterapija-za-lekare.html",

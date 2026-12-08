@@ -52,6 +52,9 @@ html = head(p) + header(p['slug']) + body + footer(p.get('extra', ''))
 
 ## Ključne konvencije
 
+- **Ne izmišljati tekst.** Na sajt ide isključivo tekst koji je klijentkinja
+  dostavila (npr. `STRANICA-*.md`). Bez izmišljenih oznaka iznad naslova,
+  podnaslova, natpisa ili opisa — ako tekst nedostaje, izostaviti element ili pitati.
 - **Nikad ne editovati `site/*.html`** — prepisuje se pri svakom build-u.
   Sadržaj se menja u `_pages/`, šablon u `build.py`.
 - **Ali `site/assets/` JESTE izvorni kod** — `style.css` i `main.js` se

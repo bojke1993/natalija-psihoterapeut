@@ -1298,3 +1298,54 @@ mark.todo {
 /* ---------- Kompaktan završni poziv ---------- */
 .cta-band.compact { padding: clamp(32px, 4.5vw, 56px) clamp(24px, 4vw, 56px); }
 .cta-band.compact .btn-row { margin-top: 22px; }
+
+/* ---------- Stranica „Psihoterapija“ (body.page-calm) ----------
+   Mirniji, uži prikaz: levo poravnanje, manji naslovi, jednaka pozadina
+   i tanka linija između sekcija. Boje i fontovi ostaju iz tokena. */
+.page-calm main .container { max-width: 980px; }
+.page-calm main > section { padding-block: clamp(36px, 4.5vw, 56px); background: none; }
+.page-calm main > section + section { padding-top: 0; }
+.page-calm main > section + section > .container::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--line-2);
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+.page-calm .page-hero { padding-top: calc(var(--nav-h) + clamp(28px, 4vw, 48px)); }
+.page-calm .page-hero .hero-bg { display: none; }
+.page-calm .page-hero > .container > div { max-width: none !important; }
+
+.page-calm main .kicker { font-size: .8rem; letter-spacing: .04em; font-weight: 500; }
+.page-calm main .kicker::before { display: none; }
+.page-calm main .h1,
+.page-calm main .h2 { font-size: clamp(1.55rem, 2.6vw, 1.95rem); line-height: 1.25; letter-spacing: -.015em; }
+.page-calm main .page-hero h1,
+.page-calm main .section-head .h2,
+.page-calm main .kicker + .h2 { margin-top: 10px; }
+.page-calm main .lead { font-size: 1.05rem; line-height: 1.65; }
+.page-calm .page-hero .lead,
+.page-calm main .section-head .lead { margin-top: 14px; }
+.page-calm main .stack > * + * { margin-top: 14px; }
+.page-calm main .stack.mt-m { margin-top: 16px; }
+.page-calm main .section-head { max-width: none; margin-bottom: 24px; }
+
+.page-calm main .split { gap: clamp(28px, 4vw, 48px); }
+.page-calm main .split.narrow-img.img-right { grid-template-columns: 1.4fr 1fr; }
+.page-calm main .split-img { aspect-ratio: 4/5; border-radius: var(--r-md); box-shadow: var(--shadow-md); }
+.page-calm main .quote-block { padding: 20px 24px; border-radius: var(--r-md); }
+.page-calm main .quote-block p { font-size: 1.1rem; }
+.page-calm main .note { margin-top: 24px; }
+.page-calm main .showcase { max-width: 360px; margin-inline: auto; }
+.page-calm main .cta-band .h1 { font-size: clamp(1.55rem, 2.6vw, 1.95rem); }
+
+/* Slika uz desnu ivicu, tekst se nastavlja ispod nje (sekcija 2, Psihoterapija). */
+.float-wrap { display: flow-root; }
+.float-wrap .float-img {
+  float: right;
+  width: 40%;
+  margin: 16px 0 20px clamp(24px, 4vw, 44px);
+}
+.float-wrap .quote-block { display: flow-root; }
+@media (max-width: 700px) {
+  .float-wrap .float-img { float: none; width: 100%; margin: 20px 0 0; }
+}
