@@ -1,0 +1,53 @@
+# Svaki push na granu "stage" gradi sajt i objavljuje ga na
+# https://natalija-stage.netlify.app
+#
+# Potrebne tajne (GitHub -> Settings -> Secrets and variables -> Actions):
+#   NETLIFY_AUTH_TOKEN  - Netlify Personal access token
+#   NETLIFY_SITE_ID     - Site ID sajta natalija-stage (Site configuration -> General)
+
+name: Deploy stage na Netlify
+
+on:
+  push:
+    branches: [stage]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-stage
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: python build.py
+
+      - name: Provera linkova
+        run: |
+          python _source/check.py | tee check.out
+          if grep -q '^BROKEN' check.out; then
+            echo "::error::Pokvareni interni linkovi — deploy prekinut."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deploy na Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes netlify-cli deploy \
+            --prod \
+            --dir=site \
+            --site="$NETLIFY_SITE_ID" \
+            --message="stage ${GITHUB_SHA::7}"
