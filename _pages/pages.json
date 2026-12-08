@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "index.html",
+    "title": "dr Natalija Bojović — psihoterapija uživo i online",
+    "desc": "Psihodinamska psihoterapija uživo i online. Iscrpljenost, perfekcionizam, unutrašnji pritisak, granice i odnosi. Posebno: psihoterapija za lekare i zdravstvene radnike.",
+    "og": "assets/images/natali_o_meni.jpeg",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"dr Natalija Bojović — psihoterapija\",\"description\":\"Psihodinamska psihoterapija uživo i online. Iscrpljenost, perfekcionizam, granice, odnosi; psihoterapija za lekare i zdravstvene radnike.\",\"url\":\"https://drnatalijadjuric.com/\",\"telephone\":\"+381652229740\",\"email\":\"ichnatalijadjuric@gmail.com\",\"image\":\"https://drnatalijadjuric.com/assets/images/natali_o_meni.jpeg\",\"areaServed\":\"RS\",\"availableLanguage\":\"sr\",\"sameAs\":[\"https://instagram.com/dr_natalija_psihoterapeut\",\"https://www.linkedin.com/in/natalija-djuric-68a393277/\"],\"founder\":{\"@type\":\"Person\",\"name\":\"Natalija Bojović\",\"jobTitle\":\"Doktorka medicine, psihoterapeutkinja (OLI integrativni psihodinamski pristup), rad pod supervizijom\"}}</script>"
+  },
+  {
+    "slug": "psihoterapija.html",
+    "title": "Psihoterapija — psihodinamski pristup, uživo i online | dr Natalija Bojović",
+    "desc": "Individualna psihoterapija za odrasle u OLI integrativnom psihodinamskom pristupu: zašto se teškoće ponavljaju, kako dolazi do promene i odgovori na česta pitanja. Uživo i online.",
+    "og": "assets/images/2-1160x793.jpg"
+  },
+  {
+    "slug": "psihoterapija-za-lekare.html",
+    "title": "Psihoterapija za lekare i zdravstvene radnike | dr Natalija Bojović",
+    "desc": "Prostor za lekare i zdravstvene radnike: burnout, sekundarna traumatska izloženost, strah od greške, perfekcionizam i granice između posla i privatnog života.",
+    "og": "assets/images/natali_kontakt.jpeg"
+  },
+  {
+    "slug": "mediji.html",
+    "title": "Mediji — gostovanja, intervjui i tekstovi | dr Natalija Bojović",
+    "desc": "Gostovanja, intervjui i objavljeni tekstovi dr Natalije Bojović.",
+    "og": "assets/images/natali_o_meni.jpeg"
+  },
+  {
+    "slug": "prirucnik-moram.html",
+    "title": "Zaglavljena u „Moram!“ — digitalni priručnik | dr Natalija Bojović",
+    "desc": "Psihodinamski vodič kroz tvoja unutrašnja moranja. 59 strana, 11 poglavlja i praktične vežbe za introspekciju. PDF, 4.000 RSD / 45 €.",
+    "og": "assets/images/zaglavljeni_prirucnik.jpeg",
+    "ogtype": "product",
+    "bodyclass": " class=\"has-buybar\"",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Zaglavljena u „Moram!“ — digitalni priručnik\",\"description\":\"Psihodinamski vodič kroz tvoja unutrašnja moranja. 59 strana, 11 poglavlja, praktične vežbe za introspekciju.\",\"image\":\"https://drnatalijadjuric.com/assets/images/zaglavljeni_prirucnik.jpeg\",\"brand\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"4000\",\"priceCurrency\":\"RSD\",\"availability\":\"https://schema.org/InStock\"}}</script>",
+    "extra": "<div class=\"buybar\"><div class=\"buybar-in\"><div class=\"bb-txt\"><b>Zaglavljena u „Moram!“ — 4.000 RSD</b><span>PDF · 59 strana · isporuka na e-mail u roku od 12h</span></div><a class=\"btn\" href=\"#poruci\">Poruči priručnik <span class=\"arw\">→</span></a></div></div>"
+  },
+  {
+    "slug": "tekstovi.html",
+    "title": "Tekstovi — burnout, granice, perfekcionizam | dr Natalija Bojović",
+    "desc": "Autorski tekstovi o mentalnom zdravlju: sindrom izgaranja, postavljanje granica, osećaj odbačenosti, praznici i samopoštovanje.",
+    "og": "assets/images/granice-blog.jpg",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>"
+  },
+  {
+    "slug": "o-meni.html",
+    "title": "O meni — dr Natalija Bojović, doktorka medicine i psihoterapeutkinja",
+    "desc": "Doktorka medicine sa osam godina rada u hitnoj medicinskoj pomoći. Završena edukacija iz psihoterapije u okviru OLI integrativnog psihodinamskog pristupa, rad pod supervizijom.",
+    "og": "assets/images/natali_o_meni.jpeg",
+    "ogtype": "profile",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Natalija Bojović\",\"honorificPrefix\":\"dr\",\"jobTitle\":\"Doktorka medicine, psihoterapeutkinja (OLI integrativni psihodinamski pristup), rad pod supervizijom\",\"email\":\"ichnatalijadjuric@gmail.com\",\"telephone\":\"+381652229740\",\"image\":\"https://drnatalijadjuric.com/assets/images/natali_o_meni.jpeg\",\"alumniOf\":\"Medicinski fakultet Univerziteta u Beogradu\",\"sameAs\":[\"https://instagram.com/dr_natalija_psihoterapeut\",\"https://www.linkedin.com/in/natalija-djuric-68a393277/\"]}</script>"
+  },
+  {
+    "slug": "prirucnici.html",
+    "title": "Priručnici — besplatni materijali i „Zaglavljena u Moram!“ | dr Natalija Bojović",
+    "desc": "Besplatni PDF priručnici (Da li je psihoterapija za tebe, Postavi granice bez griže savesti, Kako da ne sagoriš) i digitalni priručnik Zaglavljena u „Moram!“.",
+    "og": "assets/images/covergranice.png"
+  },
+  {
+    "slug": "kontakt.html",
+    "title": "Kontakt — zakažite prvu seansu | dr Natalija Bojović",
+    "desc": "Zakažite psihoterapijski razgovor: 065/222-97-40, ichnatalijadjuric@gmail.com. Susreti uživo (Novi Beograd) i online.",
+    "og": "assets/images/natali_kontakt.jpeg"
+  },
+  {
+    "slug": "tekst-burnout.html",
+    "title": "Goriš, ili si izgorela? — sindrom izgaranja | dr Natalija Bojović",
+    "desc": "Osećaš se iscrpljeno i bespomoćno. Kako prepoznati sindrom izgaranja (burnout) i koja su moguća rešenja.",
+    "og": "assets/images/1-1160x773.jpg",
+    "ogtype": "article",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Goriš, ili si izgorela?\",\"image\":\"https://drnatalijadjuric.com/assets/images/1-1160x773.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"inLanguage\":\"sr\"}</script>"
+  },
+  {
+    "slug": "tekst-davanje.html",
+    "title": "Daješ li se(be) previše? | dr Natalija Bojović",
+    "desc": "Navikla si da žrtvuješ svoje potrebe da bi udovoljila drugima. Zašto se to dešava i šta možeš da uradiš drugačije.",
+    "og": "assets/images/2-1160x793.jpg",
+    "ogtype": "article",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Daješ li se(be) previše?\",\"image\":\"https://drnatalijadjuric.com/assets/images/2-1160x793.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"inLanguage\":\"sr\"}</script>"
+  },
+  {
+    "slug": "tekst-odbacenost.html",
+    "title": "Kako da prevaziđeš osećaj odbačenosti | dr Natalija Bojović",
+    "desc": "Zašto odbacivanje toliko boli i sedam smernica za prevazilaženje bola odbačenosti.",
+    "og": "assets/images/3-1160x773.jpg",
+    "ogtype": "article",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Kako da prevaziđeš osećaj odbačenosti\",\"image\":\"https://drnatalijadjuric.com/assets/images/3-1160x773.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"inLanguage\":\"sr\"}</script>"
+  },
+  {
+    "slug": "tekst-granice.html",
+    "title": "Postavljanje granica: sebičan čin ili ključ za zdrav život? | dr Natalija Bojović",
+    "desc": "Postavljanje granica nije čin sebičnosti — to je čin ljubavi prema sebi i drugima. Zašto su granice važne i kako ih postaviti.",
+    "og": "assets/images/granice-blog.jpg",
+    "ogtype": "article",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Postavljanje granica: sebičan čin ili ključ za zdrav život?\",\"image\":\"https://drnatalijadjuric.com/assets/images/granice-blog.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"inLanguage\":\"sr\"}</script>"
+  },
+  {
+    "slug": "tekst-praznici.html",
+    "title": "Kad praznici bole: zašto nam je teško u ovo doba godine? | dr Natalija Bojović",
+    "desc": "Praznici nisu isto iskustvo za sve. Kako se nositi s izazovima prazničnog perioda u pet koraka.",
+    "og": "assets/images/praznici-dim-1160x773.jpg",
+    "ogtype": "article",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Kad praznici bole: zašto nam je teško u ovo doba godine?\",\"image\":\"https://drnatalijadjuric.com/assets/images/praznici-dim-1160x773.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"inLanguage\":\"sr\"}</script>"
+  },
+  {
+    "slug": "tekst-singl.html",
+    "title": "Vrediš, iako si singl | dr Natalija Bojović",
+    "desc": "Tvoj ljubavni status nije oznaka tvoje vrednosti, uspeha ili ličnih kvaliteta. O pritisku društva i unutrašnjoj celovitosti.",
+    "og": "assets/images/dan_zaljubljenih.jpg",
+    "ogtype": "article",
+    "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>",
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Vrediš, iako si singl\",\"image\":\"https://drnatalijadjuric.com/assets/images/dan_zaljubljenih.jpg\",\"author\":{\"@type\":\"Person\",\"name\":\"dr Natalija Bojović\"},\"inLanguage\":\"sr\"}</script>"
+  }
+]
