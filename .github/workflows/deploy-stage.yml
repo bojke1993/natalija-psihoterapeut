@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
 
       - name: Build
+        env:
+          SITE_NOINDEX: "1"   # stage ne sme da se indeksira u Google-u
         run: python build.py
 
       - name: Provera linkova

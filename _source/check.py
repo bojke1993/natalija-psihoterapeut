@@ -8,8 +8,13 @@ for f in glob.glob(os.path.join(OUT, '*.html')):
     for r in refs:
         if r.startswith(('http', 'mailto:', 'tel:', 'viber:', 'data:', '//')):
             continue
-        p = os.path.join(OUT, r.split('#')[0].split('?')[0])
-        if not os.path.exists(p):
+        path = r.split('#')[0].split('?')[0]
+        if path.endswith('.html'):
+            bad.append((os.path.basename(f), r + '  (link sa .html — koristiti adresu bez .html)'))
+            continue
+        path = path.lstrip('/') or 'index.html'
+        p = os.path.join(OUT, path)
+        if not (os.path.isfile(p) or os.path.isfile(p + '.html')):
             bad.append((os.path.basename(f), r))
     # sanity: unbalanced quotes in attrs / stray template artifacts
     for marker in ['{', '}']:

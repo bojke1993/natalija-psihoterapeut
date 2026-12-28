@@ -4,7 +4,7 @@
     "title": "dr Natalija Bojović — psihoterapija uživo i online",
     "desc": "Psihodinamska psihoterapija uživo i online. Iscrpljenost, perfekcionizam, unutrašnji pritisak, granice i odnosi. Posebno: psihoterapija za lekare i zdravstvene radnike.",
     "og": "assets/images/natali_o_meni.jpeg",
-    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"dr Natalija Bojović — psihoterapija\",\"description\":\"Psihodinamska psihoterapija uživo i online. Iscrpljenost, perfekcionizam, granice, odnosi; psihoterapija za lekare i zdravstvene radnike.\",\"url\":\"https://drnatalijadjuric.com/\",\"telephone\":\"+381652229740\",\"email\":\"ichnatalijadjuric@gmail.com\",\"image\":\"https://drnatalijadjuric.com/assets/images/natali_o_meni.jpeg\",\"areaServed\":\"RS\",\"availableLanguage\":\"sr\",\"sameAs\":[\"https://instagram.com/dr_natalija_psihoterapeut\",\"https://www.linkedin.com/in/natalija-djuric-68a393277/\"],\"founder\":{\"@type\":\"Person\",\"name\":\"Natalija Bojović\",\"jobTitle\":\"Doktorka medicine, psihoterapeutkinja (OLI integrativni psihodinamski pristup), rad pod supervizijom\"}}</script>"
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"dr Natalija Bojović — psihoterapija\",\"description\":\"Psihodinamska psihoterapija uživo i online. Iscrpljenost, perfekcionizam, granice, odnosi; psihoterapija za lekare i zdravstvene radnike.\",\"url\":\"https://drnatalijadjuric.com/\",\"telephone\":\"+381652229740\",\"email\":\"ichnatalijadjuric@gmail.com\",\"image\":\"https://drnatalijadjuric.com/assets/images/natali_o_meni.jpeg\",\"areaServed\":\"RS\",\"availableLanguage\":\"sr\",\"sameAs\":[\"https://instagram.com/dr_natalija_psihoterapeut\",\"https://www.linkedin.com/in/natalija-djuric-68a393277/\"],\"founder\":{\"@type\":\"Person\",\"name\":\"Natalija Bojović\",\"jobTitle\":\"Doktorka medicine, psihoterapeutkinja (OLI integrativni psihodinamski pristup), rad pod supervizijom\",\"alternateName\":\"Natalija Đurić\",\"url\":\"https://drnatalijadjuric.com/o-meni\"}}</script>"
   },
   {
     "slug": "psihoterapija.html",
@@ -37,18 +37,20 @@
   },
   {
     "slug": "tekstovi.html",
-    "title": "Tekstovi — burnout, granice, perfekcionizam | dr Natalija Bojović",
-    "desc": "Autorski tekstovi o mentalnom zdravlju: sindrom izgaranja, postavljanje granica, osećaj odbačenosti, praznici i samopoštovanje.",
+    "title": "Autorski tekstovi o psihoterapiji, burnoutu i odnosima | dr Natalija Bojović",
+    "desc": "O emocionalnim iskustvima, odnosima, unutrašnjim konfliktima i izazovima sa kojima se susrećemo u ličnom i profesionalnom životu.",
+    "bodyclass": " class=\"page-texts\"",
     "og": "assets/images/granice-blog.jpg",
     "progress": "<div class=\"progress\" aria-hidden=\"true\"></div>"
   },
   {
     "slug": "o-meni.html",
-    "title": "O meni — dr Natalija Bojović, doktorka medicine i psihoterapeutkinja",
-    "desc": "Doktorka medicine sa osam godina rada u hitnoj medicinskoj pomoći. Završena edukacija iz psihoterapije u okviru OLI integrativnog psihodinamskog pristupa, rad pod supervizijom.",
+    "title": "dr Natalija Bojović – lekar i psihoterapeut u superviziji",
+    "desc": "Upoznajte moj profesionalni put, medicinsko obrazovanje, iskustvo rada u hitnoj pomoći i psihoterapijsku edukaciju.",
+    "bodyclass": " class=\"page-calm page-about\"",
     "og": "assets/images/natali_o_meni.jpeg",
     "ogtype": "profile",
-    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Natalija Bojović\",\"honorificPrefix\":\"dr\",\"jobTitle\":\"Doktorka medicine, psihoterapeutkinja (OLI integrativni psihodinamski pristup), rad pod supervizijom\",\"email\":\"ichnatalijadjuric@gmail.com\",\"telephone\":\"+381652229740\",\"image\":\"https://drnatalijadjuric.com/assets/images/natali_o_meni.jpeg\",\"alumniOf\":\"Medicinski fakultet Univerziteta u Beogradu\",\"sameAs\":[\"https://instagram.com/dr_natalija_psihoterapeut\",\"https://www.linkedin.com/in/natalija-djuric-68a393277/\"]}</script>"
+    "jsonld": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Natalija Bojović\",\"honorificPrefix\":\"dr\",\"jobTitle\":\"Lekar i psihoterapeut u superviziji\",\"knowsAbout\":[\"OLI integrativni psihodinamski pristup\",\"psihoterapija\"],\"email\":\"ichnatalijadjuric@gmail.com\",\"telephone\":\"+381652229740\",\"image\":\"https://drnatalijadjuric.com/assets/images/natali_o_meni.jpeg\",\"alumniOf\":\"Medicinski fakultet Univerziteta u Beogradu\",\"sameAs\":[\"https://instagram.com/dr_natalija_psihoterapeut\",\"https://www.linkedin.com/in/natalija-djuric-68a393277/\"],\"alternateName\":\"Natalija Đurić\",\"url\":\"https://drnatalijadjuric.com/o-meni\"}</script>"
   },
   {
     "slug": "prirucnici.html",
@@ -58,8 +60,9 @@
   },
   {
     "slug": "kontakt.html",
-    "title": "Kontakt — zakažite prvu seansu | dr Natalija Bojović",
-    "desc": "Zakažite psihoterapijski razgovor: 065/222-97-40, ichnatalijadjuric@gmail.com. Susreti uživo (Novi Beograd) i online.",
+    "title": "Kontakt i zakazivanje psihoterapije | dr Natalija Bojović",
+    "desc": "Informacije o cenama, trajanju i zakazivanju individualne psihoterapije na Novom Beogradu i online. Pošaljite upit za termin prve seanse.",
+    "bodyclass": " class=\"page-contact\"",
     "og": "assets/images/natali_kontakt.jpeg"
   },
   {

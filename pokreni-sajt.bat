@@ -27,7 +27,7 @@ echo   Za gasenje: zatvori prozor ili pritisni Ctrl+C
 echo.
 
 start "" http://localhost:8080
-python -m http.server 8080 --bind 127.0.0.1
+python "%~dp0serve.py" 8080
 
 echo.
 echo   Server je zaustavljen.

@@ -1047,6 +1047,8 @@ body.no-scroll { overflow: hidden; }
   font-size: .86rem; color: var(--ink-3);
   margin-top: 22px;
 }
+.article-meta a[rel="author"] { color: var(--ink-2); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.article-meta a[rel="author"]:hover { color: var(--brand); text-decoration-color: currentColor; }
 .article-meta .sep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 
 .share { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1349,3 +1351,192 @@ mark.todo {
 @media (max-width: 700px) {
   .float-wrap .float-img { float: none; width: 100%; margin: 20px 0 0; }
 }
+
+/* ---------- Stranica „Tekstovi“ (body.page-texts) ----------
+   Tematski filteri, brojač i ujednačene kartice u dve kolone. */
+.page-texts .page-hero { padding-top: calc(var(--nav-h) + clamp(28px, 4vw, 48px)); padding-bottom: clamp(20px, 3vw, 32px); }
+.page-texts .page-hero h1 { margin-top: 14px; font-size: clamp(2rem, 4.2vw, 2.85rem); }
+.page-texts .page-hero .lead { margin-top: 16px; max-width: 64ch; }
+.page-texts .hero-sub { margin-top: 12px; max-width: 64ch; color: var(--ink-2); line-height: 1.6; }
+.page-texts .section.texts { padding-top: clamp(8px, 1.5vw, 16px); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter {
+  font: inherit; font-size: .95rem; font-weight: 600;
+  padding: 9px 18px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.filter:hover { border-color: var(--brand); color: var(--brand); }
+.filter[aria-pressed="true"] { background: var(--brand-2); border-color: var(--brand-2); color: #fff; }
+:root[data-theme="dark"] .filter[aria-pressed="true"] { color: var(--bg); }
+.filter:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.texts-count { margin: clamp(18px, 2.4vw, 26px) 0 clamp(16px, 2vw, 22px); font-size: .95rem; color: var(--ink-2); }
+
+.page-texts .post[hidden] { display: none; }
+.post-topics {
+  font-size: .74rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--brand);
+}
+.page-texts .post-body h2 { margin-top: 10px; font-size: 1.28rem; line-height: 1.28; color: var(--ink); }
+.page-texts .post-body p { margin-top: 10px; font-size: 1rem; line-height: 1.6; }
+.page-texts .post-meta { margin-top: 18px; }
+
+/* ---------- Stranica „Kontakt“ (body.page-contact) ----------
+   Po konceptu iz docs/kontakt-screenshots: forma u okviru sa tankom ivicom,
+   zaobljena polja, klasična radio dugmad; informacije bez kartica, odvojene linijama.
+   Jedna kolona i na desktopu: uvod, forma, pa informacije ispod forme. */
+.page-contact main .container { max-width: 820px; }
+.page-contact .page-hero { padding-top: calc(var(--nav-h) + clamp(28px, 4vw, 48px)); padding-bottom: clamp(20px, 3vw, 28px); }
+.page-contact .page-hero h1 { margin-top: 14px; font-size: clamp(2rem, 4.2vw, 2.85rem); }
+.page-contact .page-hero .lead { margin-top: 14px; max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.12rem); color: var(--text); }
+.page-contact .section.contact-section { padding-top: clamp(8px, 1.5vw, 16px); }
+
+.contact-layout { display: grid; gap: 8px; }
+.contact-info-col { padding-top: 6px; }
+
+/* Okvir forme */
+.panel.form-panel {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  padding: clamp(18px, 2.6vw, 30px);
+}
+.form-panel .h3 { font-size: clamp(1.3rem, 2vw, 1.5rem); }
+.panel-intro { margin-top: 8px; font-size: .95rem; color: var(--text); }
+
+.booking-form { margin-top: 18px; display: grid; gap: 14px; }
+.booking-form .field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.booking-form label, .booking-form legend { font-size: .9rem; font-weight: 500; color: var(--ink-2); padding: 0; }
+.booking-form .req { color: inherit; }
+.booking-form input[type="text"], .booking-form input[type="email"], .booking-form textarea {
+  width: 100%;
+  font: inherit; font-size: .98rem; color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-full);
+  padding: 11px 18px;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.booking-form textarea { border-radius: var(--r-sm); resize: vertical; min-height: 92px; padding: 12px 16px; }
+.booking-form ::placeholder { color: var(--ink-3); opacity: .85; }
+.booking-form input:focus-visible, .booking-form textarea:focus-visible {
+  outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+/* Radio dugmad, jedno ispod drugog */
+.radio-list { display: grid; gap: 10px; margin-top: 6px; }
+.booking-form .radio { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: .95rem; color: var(--text); width: fit-content; }
+.radio input {
+  appearance: none; -webkit-appearance: none; margin: 0;
+  width: 18px; height: 18px; flex: none;
+  border: 1.5px solid var(--line-2); border-radius: 50%;
+  background: var(--surface); display: grid; place-content: center;
+  transition: border-color .2s var(--ease);
+}
+.radio input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); transform: scale(0); transition: transform .15s var(--ease); }
+.radio input:checked { border-color: var(--brand); }
+.radio input:checked::before { transform: scale(1); }
+.radio:hover input { border-color: var(--brand); }
+.radio input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.booking-form .hint { font-size: .88rem; line-height: 1.5; color: var(--ink-2); margin: 0; }
+.booking-form .hint.fine { font-size: .76rem; color: var(--ink-3); margin-top: -4px; }
+.booking-form .btn { margin-top: 2px; padding: 15px 30px; }
+.booking-form .btn[disabled] { opacity: .65; cursor: progress; transform: none; }
+.booking-form .hint.center { margin-top: -4px; }
+.booking-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { padding: 12px 16px; border-radius: var(--r-sm); background: var(--brand-soft); color: var(--ink); font-size: .92rem; }
+.form-success { margin-top: 18px; padding: 20px 22px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--text); display: grid; gap: 6px; }
+.form-success:focus { outline: none; }
+.form-success .h4 { color: var(--ink); }
+.form-success[hidden], .form-error[hidden], .booking-form[hidden] { display: none; }
+
+/* Informacije: bez kartica, odvojene tankim linijama */
+.info-block { padding-block: 20px; }
+.info-block + .info-block { border-top: 1px solid var(--line-2); }
+.info-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.info-sub { font-family: var(--font-body); font-size: .95rem; font-weight: 600; color: var(--ink); }
+
+.icon-list { margin-top: 14px; display: grid; gap: 14px; }
+.icon-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text); font-size: .95rem; line-height: 1.45; }
+.icon-list svg { width: 17px; height: 17px; flex: none; margin-top: 2px; color: var(--brand); }
+.icon-list span { display: grid; gap: 2px; min-width: 0; }
+.icon-list a { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.icon-list a:hover { color: var(--brand); }
+.icon-list small { font-size: .82rem; color: var(--ink-2); overflow-wrap: anywhere; }
+
+.price-rows { margin-top: 12px; display: grid; gap: 12px; }
+.price-rows li { display: flex; justify-content: space-between; gap: 16px; font-size: .95rem; color: var(--text); }
+.price-rows b { font-weight: 700; color: var(--text); white-space: nowrap; }
+
+.crisis-note { font-size: .84rem; line-height: 1.55; color: var(--ink-2); }
+
+/* ---------- Stranica „O meni“ (body.page-calm.page-about) ---------- */
+.page-about .page-hero h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; }
+.page-about .name-note { display: inline-block; font-family: var(--font-body); font-size: .42em; font-weight: 400; letter-spacing: 0; color: var(--ink-3); vertical-align: middle; }
+.page-about .about-role { margin-top: 8px; font-size: 1.05rem; font-weight: 600; color: var(--brand); }
+.page-about .about-intro { margin-top: 18px; align-items: center; }
+.page-calm.page-about main .about-intro.split.narrow-img { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.page-about .about-intro .split-img { aspect-ratio: 3 / 4; border-radius: var(--r-md); box-shadow: var(--shadow-md); }
+.page-about .about-intro h1 { margin-top: 10px; }
+.page-about .about-text { margin-top: 18px; color: var(--text); }
+@media (max-width: 900px) {
+  .page-calm.page-about main .about-intro.split.narrow-img { grid-template-columns: 1fr; gap: 24px; }
+  .page-about .about-intro .split-img { max-width: 360px; }
+}
+.page-about .prose { max-width: 70ch; }
+.page-about .float-wrap .float-img { width: 34%; }
+
+.edu-list { display: grid; }
+.edu-item { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 6px 28px; padding-block: 18px; border-top: 1px solid var(--line); }
+.edu-item:last-child { border-bottom: 1px solid var(--line); }
+.edu-item dt { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); padding-top: 3px; }
+.edu-item dd { margin: 0; display: grid; gap: 4px; color: var(--text); }
+.edu-item dd b { color: var(--ink); font-weight: 600; }
+.edu-item dd span { color: var(--ink-2); font-size: .95rem; }
+.edu-sub { display: grid; gap: 8px; color: var(--ink-2); font-size: .95rem; }
+.edu-sub li { padding-left: 16px; position: relative; }
+.edu-sub li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1.5px; background: var(--brand); }
+@media (max-width: 620px) { .edu-item { grid-template-columns: 1fr; } }
+
+.link-rows { display: grid; max-width: 70ch; }
+.link-rows a { display: grid; grid-template-columns: minmax(120px, 270px) 1fr auto; align-items: baseline; gap: 4px 20px; padding: 14px 2px; border-top: 1px solid var(--line); color: var(--text); }
+.link-rows li:last-child a { border-bottom: 1px solid var(--line); }
+.link-rows b { color: var(--ink); font-weight: 600; overflow-wrap: break-word; }
+.link-rows span { color: var(--ink-2); font-size: .95rem; }
+.link-rows i { font-style: normal; color: var(--brand); transition: transform .3s var(--ease-out); }
+.link-rows a:hover b { color: var(--brand); }
+.link-rows a:hover i { transform: translateX(4px); }
+@media (max-width: 620px) { .link-rows a { grid-template-columns: 1fr auto; } .link-rows span { grid-column: 1; } .link-rows i { grid-row: 1; grid-column: 2; } }
+
+/* ---------- Stranica „Mediji“: spiskovi tekstova i gostovanja ---------- */
+.media-group + .media-group { margin-top: clamp(36px, 5vw, 56px); }
+.media-list { margin-top: 16px; display: grid; max-width: 860px; }
+.media-list li > a, .media-list .media-row { display: grid; grid-template-columns: minmax(130px, 190px) 1fr auto; align-items: baseline; gap: 4px 20px; padding: 16px 2px; border-top: 1px solid var(--line); color: var(--text); }
+.media-list li:last-child > a, .media-list li:last-child .media-row { border-bottom: 1px solid var(--line); }
+.media-src { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.media-list b { font-weight: 500; color: var(--ink); line-height: 1.4; }
+.media-list i { font-style: normal; color: var(--brand); transition: transform .3s var(--ease-out); }
+.media-list a:hover b { color: var(--brand); }
+.media-list a:hover i { transform: translate(2px, -2px); }
+@media (max-width: 620px) { .media-list li > a, .media-list .media-row { grid-template-columns: 1fr auto; } .media-list b { grid-column: 1; } .media-list i { grid-row: 1; grid-column: 2; } }
+@media (max-width: 620px) { .page-about .float-wrap .float-img { float: none; width: 100%; max-width: 360px; margin: 18px 0 0; } }
+
+/* Mediji: gostovanja kao kartice sa sličicom videa */
+.video-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+.video-card { display: grid; gap: 8px; align-content: start; color: var(--text); }
+.video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out); }
+.video-play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ink) 72%, transparent); color: #fff; transition: background .3s var(--ease-out), transform .3s var(--ease-out); }
+.video-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.video-card .media-src { margin-top: 6px; }
+.video-card b { font-weight: 500; color: var(--ink); line-height: 1.4; }
+.video-card:hover img { transform: scale(1.04); }
+.video-card:hover .video-play { background: var(--brand); transform: scale(1.08); }
+.video-card:hover b { color: var(--brand); }

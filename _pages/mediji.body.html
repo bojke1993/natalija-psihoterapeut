@@ -1,7 +1,7 @@
 <section class="page-hero">
   <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
   <div class="container">
-    <div class="crumbs" data-reveal="fade"><a href="index.html">Početna</a> <span>/</span> <span>Mediji</span></div>
+    <div class="crumbs" data-reveal="fade"><a href="/">Početna</a> <span>/</span> <span>Mediji</span></div>
     <div style="max-width:740px">
       <span class="kicker mt-s" data-reveal="fade">Mediji</span>
       <h1 class="h1" data-reveal style="--d:70ms">Gostovanja, intervjui i <em class="italic-serif" style="color:var(--brand)">objavljeni tekstovi</em></h1>
@@ -12,40 +12,53 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:clamp(20px,3vw,36px)">
+<section class="section media-section" style="padding-top:clamp(20px,3vw,36px)">
   <div class="container">
-    <!-- TODO: zameniti primere stvarnim gostovanjima / intervjuima / tekstovima (naslov, medij, datum, link). -->
-    <div class="grid g-3" data-stagger="100" style="align-items:stretch">
-      <article class="card" data-reveal>
-        <div class="card-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5"/></svg>
-        </div>
-        <h2 class="h3">Gostovanja</h2>
-        <p>TV, radio i podkast gostovanja.</p>
-        <p class="small mt-s"><mark class="todo">dodati: naziv emisije, medij, datum, link</mark></p>
-      </article>
-      <article class="card" data-reveal>
-        <div class="card-ico alt">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-        </div>
-        <h2 class="h3">Intervjui</h2>
-        <p>Razgovori za portale, časopise i novine.</p>
-        <p class="small mt-s"><mark class="todo">dodati: naslov, medij, datum, link</mark></p>
-      </article>
-      <article class="card" data-reveal>
-        <div class="card-ico gold">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-        </div>
-        <h2 class="h3">Objavljeni tekstovi</h2>
-        <p>Autorski tekstovi objavljeni u drugim medijima.</p>
-        <p class="small mt-s"><mark class="todo">dodati: naslov, medij, datum, link</mark></p>
-      </article>
+    <div class="media-group" data-reveal>
+      <h2 class="h3">Objavljeni tekstovi</h2>
+      <ol class="media-list">
+        <li><span class="media-row"><span class="media-src">Politika</span><b><mark class="todo">naslov teksta i link</mark></b></span></li>
+        <li><span class="media-row"><span class="media-src">Kurir</span><b><mark class="todo">naslov teksta i link</mark></b></span></li>
+        <li><a href="https://ona.telegraf.rs/fitnes-i-zdravlje/4205063-jedno-sredi-se-ne-pomaze-mami-sa-postporodjajnom-depresijom-dr-otkriva-simptome-koje-ne-smemo-ignorisati" target="_blank" rel="noopener"><span class="media-src">Ona.rs</span><b>Jedno „sredi se“ ne pomaže mami sa postporođajnom depresijom: Dr otkriva simptome koje ne smemo ignorisati</b><i aria-hidden="true">↗</i></a></li>
+        <li><a href="https://ona.telegraf.rs/budi-jaka/4183395-tisina-koja-radi-stvarni-zivot-zena-na-selu-izmedju-neplacenog-rada-tihe-hrabrosti-i-novih-pocetaka" target="_blank" rel="noopener"><span class="media-src">Ona.rs</span><b>„Teško je prijaviti za nasilje dobrog domaćina kad svi ćute“: Istraživali smo kako ŽIVE ŽENE U SRPSKIM SELIMA</b><i aria-hidden="true">↗</i></a></li>
+      </ol>
     </div>
 
-    <div class="note mt-m" data-reveal style="max-width:760px">
+    <div class="media-group" data-reveal>
+      <h2 class="h3">Gostovanja</h2>
+      <ul class="video-grid">
+        <li><a class="video-card" href="https://b92.tv/video/zelim-da-ti-kazem/10372/zelim-da-ti-kazem-natalija-djuric-psihoterapeut" target="_blank" rel="noopener">
+          <span class="video-thumb"><img src="https://b92.tv/data/videos/images/2025-02-28/zelim-da-ti-kazem-natalija-duric-psihoterapeut_1740743160_f.jpg" alt="" loading="lazy" width="1200" height="630" referrerpolicy="no-referrer"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="media-src">B92</span>
+          <b>Želim da ti kažem - Natalija Đurić, psihoterapeut - B92</b>
+        </a></li>
+        <li><a class="video-card" href="https://www.youtube.com/watch?v=DqMkjvWvOk4" target="_blank" rel="noopener">
+          <span class="video-thumb"><img src="https://i.ytimg.com/vi/DqMkjvWvOk4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" referrerpolicy="no-referrer"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="media-src">Tanjug</span>
+          <b>Praznici i mentalno zdravlje • RECEPT ZA ZDRAVLJE</b>
+        </a></li>
+        <li><a class="video-card" href="https://www.youtube.com/watch?v=dXnBvlBkAiU" target="_blank" rel="noopener">
+          <span class="video-thumb"><img src="https://i.ytimg.com/vi/dXnBvlBkAiU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" referrerpolicy="no-referrer"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="media-src">Tanjug</span>
+          <b>Anksioznost i panični napadi | Anoreksija i bulimija - RECEPT ZA ZDRAVLJE</b>
+        </a></li>
+        <li><a class="video-card" href="https://www.youtube.com/watch?v=NuGAK4ehh80&amp;t=61s" target="_blank" rel="noopener">
+          <span class="video-thumb"><img src="https://i.ytimg.com/vi/NuGAK4ehh80/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" referrerpolicy="no-referrer"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="media-src">Kreativne refleksije</span>
+          <b>Kreativne refleksije; epizoda 7 - ples analitike i kreativnosti i integracija gubitka</b>
+        </a></li>
+        <li><a class="video-card" href="https://www.youtube.com/watch?v=5ieq0slOVqs" target="_blank" rel="noopener">
+          <span class="video-thumb"><img src="https://i.ytimg.com/vi/5ieq0slOVqs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" referrerpolicy="no-referrer"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="media-src">OLI webinar</span>
+          <b>Спречување на ефектот од согорување</b>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="note mt-l" data-reveal style="max-width:760px">
       Za saradnju sa medijima možete me kontaktirati putem e-maila
       <a href="mailto:ichnatalijadjuric@gmail.com">ichnatalijadjuric@gmail.com</a>.
-      Autorske tekstove objavljene na ovom sajtu možete pročitati na stranici <a href="tekstovi.html">Tekstovi</a>.
+      Autorske tekstove objavljene na ovom sajtu možete pročitati na stranici <a href="/tekstovi">Tekstovi</a>.
     </div>
   </div>
 </section>

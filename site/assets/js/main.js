@@ -175,6 +175,79 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* ---------- Filter (data-filter-scope / data-filter / data-tags) ---------- */
+  document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+    var param = scope.getAttribute('data-filter-param');
+    var btns = scope.querySelectorAll('[data-filter]');
+    var items = scope.querySelectorAll('[data-tags]');
+    var count = scope.querySelector('[data-filter-count]');
+    function word(n) {
+      var d = n % 10, h = n % 100;
+      if (d === 1 && h !== 11) return 'tekst';
+      if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return 'teksta';
+      return 'tekstova';
+    }
+    function apply(val, push) {
+      var valid = false;
+      btns.forEach(function (b) { if (b.getAttribute('data-filter') === val) valid = true; });
+      if (!valid) val = '';
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === val ? 'true' : 'false'); });
+      var n = 0;
+      items.forEach(function (it) {
+        var show = !val || (' ' + it.getAttribute('data-tags') + ' ').indexOf(' ' + val + ' ') > -1;
+        it.hidden = !show;
+        if (show) { n++; it.classList.add('in'); }
+      });
+      if (count) count.textContent = n + ' ' + word(n);
+      if (push && param && window.history && history.replaceState) {
+        try {
+          var u = new URL(location.href);
+          if (val) u.searchParams.set(param, val); else u.searchParams.delete(param);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      }
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-filter'), true); });
+    });
+    var init = '';
+    if (param) { try { init = new URLSearchParams(location.search).get(param) || ''; } catch (e) {} }
+    apply(init, false);
+  });
+
+  /* ---------- Async form (data-async-form, data-form-success, data-form-error) ----------
+     Šalje formu (Web3Forms) bez napuštanja stranice. Odgovor je JSON {success: true|false}.
+     Bez JS-a forma se šalje običnim POST-om na adresu iz action. */
+  document.querySelectorAll('form[data-async-form]').forEach(function (form) {
+    var wrap = form.parentNode;
+    var ok = wrap.querySelector('[data-form-success]');
+    var err = form.querySelector('[data-form-error]');
+    var btn = form.querySelector('[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return;
+      e.preventDefault();
+      if (err) err.hidden = true;
+      if (btn) btn.disabled = true;
+      fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || j.success === false) throw new Error(r.status);
+        });
+      }).then(function () {
+        form.reset();
+        form.hidden = true;
+        if (ok) { ok.hidden = false; ok.focus(); }
+      }).catch(function () {
+        if (err) err.hidden = false;
+      }).then(function () {
+        if (btn) btn.disabled = false;
+      });
+    });
+  });
+
   /* ---------- Share ---------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share]');

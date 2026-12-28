@@ -30,8 +30,11 @@ prikazuje dolazi iz `NAV` u `build.py:20-27`.
 Šest `tekst-*.html` stranica **nije u glavnoj navigaciji** — dostupne su samo
 preko `tekstovi.html`, „Nastavi da čitaš" blokova i tri kartice na početnoj.
 
-Svaka stranica ima `<link rel="canonical">` na `https://drnatalijadjuric.com/<slug>`
-(`build.py:10`, `build.py:42`).
+Adrese su bez `.html`: `/tekstovi`, `/o-meni`, početna je `/`. Fajlovi su i dalje
+`site/<slug>.html`; Netlify (i lokalni `serve.py`) ih služe na adresi bez nastavka.
+Funkcija `url()` u `build.py` pravi adresu iz slug-a za meni, canonical, `og:url`,
+sitemap i JSON-LD. Svaka stranica ima `<link rel="canonical">` na
+`https://drnatalijadjuric.com/<adresa>`.
 
 ---
 

@@ -7,7 +7,12 @@ seanse). 15 stranica na srpskom (latinica): 7 u meniju, 2 podstranice (`psihoter
 Prodaje jedan plaćeni PDF priručnik i deli 3 besplatna.
 
 Generiše se Python skriptom bez eksternih zavisnosti. **Nema baze, backend-a,
-API-ja, autentifikacije, formi ni analitike** — sve je provereno u kodu.
+API-ja, autentifikacije ni analitike.** Jedina forma je zakazivanje na `/kontakt`:
+šalje se na Web3Forms (spoljni servis → e-mail), ključ je `WEB3FORMS_KEY` u `build.py`.
+
+**Hosting:** produkcija `drnatalijadjuric.com` je na Beotel Windows hostingu (IIS + Plesk,
+FTP). `build.py` za nju pravi `site/web.config` (adrese bez `.html`, 301 sa starih
+Mobirise adresa). Stage je Netlify (`SITE_NOINDEX=1`, bez `web.config`).
 
 ## Komande
 
@@ -16,19 +21,20 @@ python build.py              # _pages/ -> site/ (ispisuje "built 15 pages")
 python _source/check.py       # provera internih linkova i neiskorišćenih slika
 pokreni-sajt.bat              # lokalni server na http://localhost:8080 (dvoklik)
 
-# ručno pokretanje servera:
-cd site && python -m http.server 8080 --bind 127.0.0.1
+# ručno pokretanje servera (adrese i bez .html, kao Netlify: /tekstovi):
+python serve.py               # ili: python serve.py 9000
 ```
 
 Preduslov je samo Python 3 (potvrđeno 3.12.10). Nema `package.json`, nema
-`npm install`, nema test runner-a — `check.py` je jedini test. Obe skripte se
-pokreću **iz korena projekta**, a server **iz `site/`**.
+`npm install`, nema test runner-a — `check.py` je jedini test. Sve skripte
+(i `serve.py`) se pokreću **iz korena projekta**.
 
 ## Mapa foldera
 
 ```
 build.py           generator (5 funkcija, samo stdlib)
-pokreni-sajt.bat   lokalni server za Windows
+pokreni-sajt.bat   lokalni server za Windows (pokreće serve.py)
+serve.py           lokalni server za site/, /stranica -> stranica.html
 _pages/            ULAZ — pages.json (metapodaci) + *.body.html (fragmenti <main>)
 _source/           ARHIVA starog Mobirise sajta + check.py i extract.py
 site/              IZLAZ — ovo se deploy-uje
@@ -64,13 +70,17 @@ html = head(p) + header(p['slug']) + body + footer(p.get('extra', ''))
   koja stavka menija je aktivna za podstranice i `tekst-*` članke.
 - Podaci koji još nisu poznati (mesto, trajanje, cena, mediji) su označeni
   sa `<mark class="todo">` — `grep -rn 'class="todo"' _pages build.py`.
+- **Interni linkovi su bez `.html`**: `href="/tekstovi"`, `href="/"` za početnu,
+  `href="/psihoterapija#prakticno"`. U `build.py` adresa se pravi sa `url(slug)`.
+  `check.py` javlja BROKEN za svaki link koji završava na `.html`.
 - Veza sadržaj → fajl je mehanička: `slug.replace('.html', '.body.html')`
   (`build.py:195`).
 - CSS je token-driven: `:root` (`style.css:6-54`) → dark override
   (`:56-85`) → komponente. Komponente koriste samo tokene.
 - JS ne zna ništa o stranicama — sve ide preko `data-*` hook-ova
   (`data-reveal`, `data-stagger`, `data-count`, `data-copy`, `data-share`,
-  `data-single`, `data-year`, `data-buybar-after`).
+  `data-single`, `data-year`, `data-buybar-after`, `data-filter-scope`/`data-filter`/
+  `data-tags`, `data-async-form`/`data-form-success`/`data-form-error`).
 - Tipografija je klasa, ne tag: `<h2 class="h1">` je normalno.
 - Sve je UTF-8 sa punom dijakritikom u sadržaju, ali **slug-ovi i imena fajlova
   su bez dijakritike**.
@@ -108,18 +118,18 @@ html = head(p) + header(p['slug']) + body + footer(p.get('extra', ''))
 - **Nema logovanja ni error reporting-a** — `try/catch` blokovi su namerno
   prazni. `build()` ne hvata greške: nedostajuće polje u `pages.json` ruši
   build sa traceback-om, što je namera.
-- **Nema git-a.** Projekat nije verzionisan — nema undo ako se nešto prepiše.
+- **SEO fajlovi se generišu u `build.py`**: `sitemap.xml`, `robots.txt`, a uz
+  `SITE_NOINDEX=1` (stage workflow) i `noindex` meta + `site/_headers`.
+  JSON-LD članaka (`ogtype: article`) dopunjuje `article_jsonld()`.
+- Nove `<img>` treba da imaju `alt` i `width`/`height` (prave dimenzije fajla).
 
 ## Poznati otvoreni problemi u kodu
 
 - `_pages/index.body.html:19` ima **dva `style` atributa na istom elementu**;
   HTML parser ignoriše drugi, pa `--d:320ms` reveal delay ne radi.
-- 18 slika u „Nastavi da čitaš" karticama ima `alt=""` iako su sadržajne.
-- `width`/`height` nedostaju na ~28 pojava `<img>` — rizik od layout shift-a,
-  najkritičnije na LCP slikama `tekst-granice:19` i `tekst-singl:19`.
 - 30 identičnih inline SVG zvezda + 14 identičnih `+` ikona — kandidat za
   SVG sprite.
-- `--brand-2`, `--surface-2` i `--r-xs` su definisani ali neiskorišćeni.
+- `--surface-2` i `--r-xs` su definisani ali neiskorišćeni.
 - 3 slike u `site/assets/images/` se ne koriste (`check.py` ih javlja).
 
 ## Detalji
