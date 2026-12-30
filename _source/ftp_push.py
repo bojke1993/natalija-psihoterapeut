@@ -63,6 +63,22 @@ def all_files():
     return sorted(out)
 
 
+def store(ftp, path, f):
+    """Kao ftp.storbinary, ali bez čekanja TLS zatvaranja kanala za podatke:
+    IIS FTP ga ne šalje, pa storbinary posle uspešnog prenosa visi u timeout."""
+    ftp.voidcmd("TYPE I")
+    conn = ftp.transfercmd("STOR " + path)
+    try:
+        while True:
+            block = f.read(65536)
+            if not block:
+                break
+            conn.sendall(block)
+    finally:
+        conn.close()
+    ftp.voidresp()  # 226 = server potvrdio prenos
+
+
 def ensure_dirs(ftp, rel, made):
     parts = rel.split("/")[:-1]
     for i in range(1, len(parts) + 1):
@@ -97,7 +113,8 @@ def main():
     for rel in up:
         ensure_dirs(ftp, rel, made)
         with open(os.path.join(LOCAL, rel), "rb") as f:
-            ftp.storbinary("STOR " + REMOTE + "/" + rel, f)
+            store(ftp, REMOTE + "/" + rel, f)
+        print("  poslato:", rel)
     for rel in rm:
         try:
             ftp.delete(REMOTE + "/" + rel)
