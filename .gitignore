@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 izmena2.md.txt
+_prod_backup/
+*.netrc
