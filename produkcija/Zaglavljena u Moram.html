@@ -20,6 +20,27 @@
   <link rel="preload" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap"></noscript>
   <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=20260610-4"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=20260610-4" type="text/css">
+<style>
+/* Praznični popust na priručnik (važi do 10. 1. 2027.) */
+.moram-promo{display:inline-flex;flex-direction:column;align-items:center;gap:.35rem;margin:1.25rem 0 0;padding:1.25rem 1.5rem;text-align:center;background:#f6f7f8;border:1px solid rgba(1,70,73,.14);border-top:4px solid #40b0bf;border-radius:8px}
+.moram-price-box .moram-promo{display:flex;margin:1.25rem 0}
+.moram-landing-hero .moram-promo{background:#fff}
+.moram-promo-badge{display:inline-block;padding:.2rem .6rem;color:#fff;background:#40b0bf;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+.moram-promo-prices{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.25rem .75rem;margin:0}
+.moram-promo-new{color:#40b0bf;font-weight:700;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2}
+.moram-landing-hero .moram-promo-new{font-size:clamp(1.45rem,2.4vw,1.9rem)}
+.moram-promo-old{color:#5f6f72;text-decoration:line-through;text-decoration-color:rgba(95,111,114,.7)}
+.moram-promo-until{margin:0;color:#2c5659;font-size:.92rem;font-weight:500}
+.moram-promo-abroad{margin:0;color:#5f6f72;font-size:.92rem}
+.moram-promo .nw,.moram-promo-old{white-space:nowrap}
+.moram-promo-new .nw{font:inherit;color:inherit}
+.moram-price-regular{display:none}
+.promo-ended .moram-promo{display:none}
+.promo-ended .moram-price-regular{display:block}
+.promo-ended .moram-hero-price.moram-price-regular{display:inline-block}
+</style>
+<script>/* posle 10. 1. 2027. automatski se vraća redovna cena */
+if (Date.now() >= new Date(2027,0,11).getTime()) document.documentElement.classList.add('promo-ended');</script>
 </head>
 <body>
 
@@ -63,7 +84,13 @@
                 <p class="moram-note mbr-fonts-style display-7">Kako da spustiš teret sopstvenih moranja i vratiš se sebi.</p>
                 <div class="mbr-section-btn"><button class="btn btn-primary display-4" type="button" data-bs-toggle="modal" data-bs-target="#moramOrderModal">Želim priručnik</button></div>
                 <p class="moram-format mbr-fonts-style display-4">PDF format. Isporuka na e-mail nakon poručivanja.</p>
-                <p class="moram-hero-price mbr-fonts-style display-5"><strong>4.000 dinara / 45 evra</strong></p>
+                <div class="moram-promo" aria-label="Akcijska cena: 2.500 dinara / 25 evra za uplate iz inostranstva, umesto 4.000 dinara / 45 evra. Ponuda važi do 10. januara 2027.">
+                    <span class="moram-promo-badge">Praznični popust</span>
+                    <p class="moram-promo-prices"><span class="moram-promo-new">Akcijska cena: <span class="nw">2.500 dinara</span> / <span class="nw">25 evra</span></span></p>
+                    <p class="moram-promo-abroad">(25 evra za uplate iz inostranstva) · redovna cena <s class="moram-promo-old">4.000 dinara / 45 evra</s></p>
+                    <p class="moram-promo-until">Ponuda važi do 10. januara 2027.</p>
+                </div>
+                <p class="moram-hero-price moram-price-regular mbr-fonts-style display-5"><strong>4.000 dinara / 45 evra</strong></p>
             </div>
             <div class="col-12 col-lg-6 moram-hero-image">
                 <img src="assets/images/zaglavljeni_prirucnik.jpeg" alt="Zaglavljena u Moram priručnik">
@@ -281,7 +308,13 @@
                     <p class="mbr-text mbr-fonts-style display-7">Digitalni priručnik</p>
                     <p class="moram-product-name mbr-fonts-style display-5"><strong>Zaglavljena u "Moram!"</strong></p>
                     <p class="mbr-text mbr-fonts-style display-7">Obim: 59 strana sadržaja je podeljeno na 11 poglavlja + praktične vežbe za introspekciju.</p>
-                    <p class="moram-price mbr-fonts-style display-2"><strong>Cena: 4.000 dinara / 45 evra za uplate iz inostranstva</strong></p>
+                    <div class="moram-promo" aria-label="Akcijska cena: 2.500 dinara / 25 evra za uplate iz inostranstva, umesto 4.000 dinara / 45 evra. Ponuda važi do 10. januara 2027.">
+                        <span class="moram-promo-badge">Praznični popust</span>
+                        <p class="moram-promo-prices"><span class="moram-promo-new">Akcijska cena: <span class="nw">2.500 dinara</span> / <span class="nw">25 evra</span></span></p>
+                        <p class="moram-promo-abroad">(25 evra za uplate iz inostranstva) · redovna cena <s class="moram-promo-old">4.000 dinara / 45 evra</s></p>
+                        <p class="moram-promo-until">Ponuda važi do 10. januara 2027.</p>
+                    </div>
+                    <p class="moram-price moram-price-regular mbr-fonts-style display-2"><strong>Cena: 4.000 dinara / 45 evra za uplate iz inostranstva</strong></p>
                     <div class="moram-steps">
                         <div><strong>1.</strong> Klikni na dugme "Želim da poručim priručnik" i popuni kratku prijavu.</div>
                         <div><strong>2.</strong> Na e-mail ti stižu podaci za uplatu.</div>
