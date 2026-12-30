@@ -1,0 +1,1 @@
+Potrebno je dodati novu stranicu "Zaglavljena u 'Moram!'" (ako je potrebno prelomi u 2 reda), odmah posle Pocetne, i dodaj osnove (header + footer kao na ostalim stranicama)

@@ -34,6 +34,10 @@ def connect():
         ftp = ftplib.FTP(host, timeout=30)
         ftp.login(login, password)
         print("Povezano (FTP, nešifrovano):", host)
+    try:  # bez ovoga server šalje „č“ kao „?“
+        ftp.sendcmd("OPTS UTF8 ON")
+    except ftplib.all_errors:
+        pass
     ftp.encoding = "utf-8"
     return ftp
 
@@ -56,7 +60,7 @@ def pull(ftp, remote, local, stats):
         if name in (".", ".."):
             continue
         rpath = remote.rstrip("/") + "/" + name
-        lpath = os.path.join(local, name)
+        lpath = os.path.join(local, "".join("_" if c in '<>:"\\|?*' else c for c in name))
         if is_dir(ftp, rpath):
             pull(ftp, rpath, lpath, stats)
             ftp.cwd(remote)
